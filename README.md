@@ -157,6 +157,81 @@ Payment details for ID: 12345
 *Note: The GET endpoint currently returns a placeholder string. Actual payment retrieval logic is not implemented yet.*
 
 
+### Payment Request JSON
+
+**Endpoint:** `POST /v1/payments`
+
+**Sample Request Body:**
+
+```json
+{
+  "user": {
+    "endUserId": "USER123",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john.doe@example.com",
+    "phone": "+14155552671",
+    "country": "US",
+    "locale": "en-US"
+  },
+  "payment": {
+    "totalAmount": 1000,
+    "currency": "USD",
+    "paymentType": "SALE",
+    "paymentMethod": "APM",
+    "provider": "STRIPE",
+    "merchantTxnRef": "TXN123456",
+    "cancelUrl": "https://example.com/payment/cancel",
+    "successUrl": "https://example.com/payment/success",
+    "lineItems": [
+      {
+        "quantity": 2,
+        "currency": "USD",
+        "productName": "Sample Product",
+        "unitAmount": 500
+      }
+    ]
+  }
+}
+```
+
+**Request Validation:**
+
+- `user` and `payment` are mandatory.
+- `endUserId` cannot be blank.
+- Email must follow a valid email format when provided.
+- Phone number must use international E.164 format when provided.
+- Country must contain a two-letter code when provided.
+- Currency must contain three alphabetic characters.
+- `paymentType` must be `SALE`.
+- `paymentMethod` must be `APM`.
+- `provider` must be `STRIPE`.
+- Amounts and quantities must be positive, except `unitAmount`, which can be zero.
+- Redirect URLs must be absolute HTTP or HTTPS URLs.
+- At least one line item is required.
+- Custom payment-total validation is applied through `@ValidPaymentTotal`.
+
+### Payment Response JSON
+
+The `PaymentRes` class contains the following fields:
+
+| Field | Description |
+|---|---|
+| `id` | Payment identifier |
+| `hostedPageUrl` | Hosted payment page URL |
+
+**Illustrative Response:**
+
+```json
+{
+  "id": "PAYMENT123",
+  "hostedPageUrl": "https://example.com/checkout/PAYMENT123"
+}
+```
+
+*Note: This is an illustrative response structure. Actual values depend on the payment service implementation.*
+
+
 ## Author
 
 **Kalpak Ramidwar**
