@@ -232,6 +232,42 @@ The `PaymentRes` class contains the following fields:
 *Note: This is an illustrative response structure. Actual values depend on the payment service implementation.*
 
 
+
+
+## Payment Processing Workflow
+
+The Payment Validation Service follows a structured workflow to process payment requests.
+
+1. The client sends a payment request through the REST API.
+2. `PaymentController` receives the request and performs request validation.
+3. `PaymentServiceImpl` retrieves the configured business validation rules from `ValidatorCache`.
+4. The application dynamically retrieves and executes the corresponding business validator beans using Spring's `ApplicationContext`.
+5. After successful validation, `StripeProviderHelper` prepares the HTTP request.
+6. `StripeProviderClient` sends the request to the Stripe Provider microservice.
+7. The Stripe response is processed by `StripeProviderHelper`.
+8. The service extracts the provider reference and hosted payment page URL.
+9. The `PaymentRes` object is returned to the client.
+
+### Key Components
+
+- **PaymentController:** Handles incoming payment API requests.
+- **PaymentServiceImpl:** Coordinates payment validation and processing.
+- **ValidatorCache:** Provides configured business validation rules.
+- **BusinessValidator:** Defines the business validation contract.
+- **StripeProviderHelper:** Prepares provider requests and processes responses.
+- **StripeProviderClient:** Communicates with the Stripe Provider microservice.
+
+### Architecture Benefits
+
+- Separation of responsibilities between components.
+- Configurable business validation rules.
+- Integration with an external payment provider through a dedicated microservice.
+- Reusable validation components.
+- Structured payment response handling.
+
+
+
+
 ## Author
 
 **Kalpak Ramidwar**
