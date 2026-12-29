@@ -267,6 +267,33 @@ The Payment Validation Service follows a structured workflow to process payment 
 
 
 
+## Microservices Architecture
+
+This project is part of a microservices-based payment processing system consisting of Payment Validation Service, Stripe Provider Service, and Eureka Service Registry.
+
+### Service Communication
+
+- Payment Validation Service registers itself with Eureka.
+- Eureka maintains the service registry.
+- Spring Cloud LoadBalancer resolves the `stripe-provider-service` service name.
+- Payment Validation Service communicates with Stripe Provider Service using Spring RestClient.
+- Resilience4j Circuit Breaker helps handle communication failures.
+
+### Supporting Technologies
+
+- **MySQL:** Configured for relational database connectivity.
+- **Redis:** Configured for caching.
+- **Spring Data JPA:** Database persistence.
+- **Resilience4j:** Circuit-breaker protection.
+- **Eureka:** Service registration and discovery.
+- **Spring Cloud LoadBalancer:** Client-side service resolution.
+
+### Architecture Diagram
+
+The architecture diagram illustrates the payment request flow, service discovery, and communication between microservices.
+
+<img width="1536" height="1024" alt="Payment Validation Service Architecture Overview" src="https://github.com/user-attachments/assets/5729816a-6893-4991-82ff-af2eb81dce99" />
+
 
 ## Author
 
