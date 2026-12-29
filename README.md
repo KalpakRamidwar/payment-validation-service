@@ -111,6 +111,52 @@ Make sure the appropriate Spring profile and required environment variables are 
 - Add centralized logging and monitoring.
 - Improve service-level error handling.
 
+
+## API Endpoints
+
+Base URL: `http://localhost:8080`
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| POST | `/v1/payments` | Accepts a payment request, validates the input, and delegates processing to the payment service. |
+| GET | `/v1/payments/{id}` | Accepts a payment ID and returns a payment-details placeholder message. |
+
+### 1. Create Payment
+
+**Endpoint:** `POST /v1/payments`
+
+**Request Header:**
+```http
+Content-Type: application/json
+```
+
+**Description:**
+
+Accepts payment details in JSON format. The request is validated using Spring Boot validation before being passed to the payment service.
+
+**Response:** Returns a `PaymentRes` object.
+
+### 2. Get Payment
+
+**Endpoint:** `GET /v1/payments/{id}`
+
+**Example:**
+```http
+GET /v1/payments/12345
+```
+
+**Description:**
+
+Accepts a payment ID as a path variable and returns a payment-details message.
+
+**Example Response:**
+```text
+Payment details for ID: 12345
+```
+
+*Note: The GET endpoint currently returns a placeholder string. Actual payment retrieval logic is not implemented yet.*
+
+
 ## Author
 
 **Kalpak Ramidwar**
